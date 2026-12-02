@@ -1,0 +1,31 @@
+{
+  "samples": [
+    {
+      "id": "day_crosswalk_01",
+      "type": "image",
+      "file": "test_data/img01.jpg",
+      "boxes": [
+        { "x1": 120, "y1": 410, "x2": 860, "y2": 620 }
+      ]
+    },
+    {
+      "id": "dashcam_video_01",
+      "type": "video",
+      "file": "test_data/dashcam01.mp4",
+      "frames": [
+        {
+          "frame_idx": 30,
+          "boxes": [
+            { "x1": 210, "y1": 380, "x2": 790, "y2": 540 }
+          ]
+        },
+        {
+          "frame_idx": 90,
+          "boxes": [
+            { "x1": 80, "y1": 450, "x2": 1150, "y2": 690 }
+          ]
+        }
+      ]
+    }
+  ]
+}
