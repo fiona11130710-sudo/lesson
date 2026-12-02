@@ -1,0 +1,40 @@
+name: 自動化競賽裁判系統 (Auto Judge)
+
+on:
+  push:
+    paths:
+      - 'judge/teams.csv'
+      - 'judge/ground_truth.json'
+  workflow_dispatch: # 允許在 GitHub Actions 頁面手動一鍵觸發評分
+
+permissions:
+  contents: write
+
+jobs:
+  run-judge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 簽出儲存庫程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安裝依賴與 Playwright 瀏覽器
+        run: |
+          pip install -r judge/requirements.txt
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: 執行自動化裁判打分
+        run: python judge/judge.py
+
+      - name: 自動更新排行榜 (leaderboard.csv)
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Auto Judge Bot"
+          git add judge/leaderboard.csv
+          git commit -m "🏆 更新競賽自動評分排行榜" || exit 0
+          git push
